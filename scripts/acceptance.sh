@@ -35,7 +35,7 @@ python="$(brew --prefix)/opt/contitext/libexec/bin/python"
 "$cli" --env-file "$root/private.env" admin seed --if-empty
 "$cli" --env-file "$root/private.env" mcp-smoke
 "$cli" client-config --config-file "$root/private.env" --executable "$cli" > "$root/client.json"
-"$python" "$GITHUB_WORKSPACE/scripts/data_snapshot.py" "$root/before.json"
+"$cli" --env-file "$root/private.env" upgrade-check --snapshot "$root/before.json"
 cp "$root/private.env" "$root/private.env.original"
 cp "$root/client.json" "$root/client.json.original"
 if $upgrade; then
@@ -50,9 +50,9 @@ else
 fi
 cmp "$root/private.env" "$root/private.env.original"
 cmp "$root/client.json" "$root/client.json.original"
+"$cli" --env-file "$root/private.env" migrate
 "$cli" --env-file "$root/private.env" doctor
-"$python" "$GITHUB_WORKSPACE/scripts/data_snapshot.py" "$root/after.json"
-cmp "$root/before.json" "$root/after.json"
+"$cli" --env-file "$root/private.env" upgrade-check --compare "$root/before.json"
 "$cli" --env-file "$root/private.env" mcp-smoke
 "$python" "$(brew --prefix contitext)/share/contitext/scripts/check_hook_installation.py" --connection "$root/client.json" --project personal/demo --directory "$root/hooks"
 "$(brew --prefix python@3.14)/bin/python3.14" -m pip --python "$python" check
