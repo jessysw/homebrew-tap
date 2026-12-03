@@ -2,9 +2,9 @@ class Contitext < Formula
   include Language::Python::Virtualenv
 
   desc "Project continuity for AI agents"
-  homepage "https://github.com/jessysw/contitext"
-  url "https://files.pythonhosted.org/packages/a8/7c/4c744ea6b6d44b5956a94aa8067b7ed66f4dd750f03cedcc95a8f2963e87/contitext-0.9.0.tar.gz"
-  sha256 "5ebed0be662f86811a499191c7bf0b2e9e8d34fcaef12462858b90d6ea278812"
+  homepage "https://github.com/contitext/contitext"
+  url "https://files.pythonhosted.org/packages/db/ec/96a96f169b27aa46104fb2eda5a82a20cd2fc397bd9c0762d69d8636e956/contitext-0.9.1.tar.gz"
+  sha256 "9ba32a11e090cf70a513a03bb97e1a0d51a61436087b693fb858dacdca8da5fc"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
@@ -60,8 +60,8 @@ class Contitext < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz"
-    sha256 "dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"
+    url "https://files.pythonhosted.org/packages/24/06/01d4248ce9aa478969328411e9028c04b07df549239f720457e0a3e8c7a7/fastapi-0.165.1.tar.gz"
+    sha256 "d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8"
   end
 
   resource "greenlet" do
@@ -150,8 +150,8 @@ class Contitext < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz"
-    sha256 "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "pyjwt" do
