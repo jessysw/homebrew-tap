@@ -3,8 +3,8 @@ class Contitext < Formula
 
   desc "Project continuity for AI agents"
   homepage "https://github.com/contitext/contitext"
-  url "https://files.pythonhosted.org/packages/db/ec/96a96f169b27aa46104fb2eda5a82a20cd2fc397bd9c0762d69d8636e956/contitext-0.9.1.tar.gz"
-  sha256 "9ba32a11e090cf70a513a03bb97e1a0d51a61436087b693fb858dacdca8da5fc"
+  url "https://files.pythonhosted.org/packages/66/c9/3e4694ccdfce7c89a0185a51047039e29b5ff37fb0fb1a04adbe09045c0e/contitext-0.10.0.tar.gz"
+  sha256 "0f1c5852908981a606d03fd53eb08bf292d8358d98a520af6a9aab829594b22e"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
@@ -55,8 +55,8 @@ class Contitext < Formula
   end
 
   resource "cryptography" do
-    url "https://files.pythonhosted.org/packages/11/47/8efef61675188cc7d2c2aa1198510e945f09da25be72865373a39fc6e8d6/cryptography-51.0.0.tar.gz"
-    sha256 "e0de4d4939458eb3e8efac86b398959959930babc6931572792f9ba8e5c5d47d"
+    url "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz"
+    sha256 "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483"
   end
 
   resource "fastapi" do
@@ -90,8 +90,8 @@ class Contitext < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jsonschema" do
