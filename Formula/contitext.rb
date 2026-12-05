@@ -3,8 +3,8 @@ class Contitext < Formula
 
   desc "Project continuity for AI agents"
   homepage "https://github.com/contitext/contitext"
-  url "https://files.pythonhosted.org/packages/61/bd/144e8bb511a38557adb4780b64a9f2699ebbad7d464db7ecf9b30415356d/contitext-0.10.3.tar.gz"
-  sha256 "78234b4d186df522152fc117d6e27fadf301e8a497094dd88d14822b227598bf"
+  url "https://files.pythonhosted.org/packages/a2/02/f3e19402ea632896226efd4ee64d5c9e6cd474a984ae6f65bebca8749d9f/contitext-0.10.4.tar.gz"
+  sha256 "d150fdbd95b6475b4da9ca491e7aa288bc89afb4ed1750fce2c024ba90040ba4"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
@@ -122,6 +122,11 @@ class Contitext < Formula
   resource "opentelemetry-api" do
     url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
     sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
+  end
+
+  resource "packaging" do
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "psycopg" do
