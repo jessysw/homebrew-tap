@@ -3,8 +3,8 @@ class Contitext < Formula
 
   desc "Project continuity for AI agents"
   homepage "https://github.com/contitext/contitext"
-  url "https://files.pythonhosted.org/packages/f9/b1/d73d3c1ed7adb33028cb9c9e369e1f7901a781fd70e3b7d9bb81bf22f642/contitext-0.10.2.tar.gz"
-  sha256 "41a8d4eebcddac150a2109b49abd9e8343c2f420eb0860e02add17019835afe9"
+  url "https://files.pythonhosted.org/packages/61/bd/144e8bb511a38557adb4780b64a9f2699ebbad7d464db7ecf9b30415356d/contitext-0.10.3.tar.gz"
+  sha256 "78234b4d186df522152fc117d6e27fadf301e8a497094dd88d14822b227598bf"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
@@ -180,8 +180,8 @@ class Contitext < Formula
   end
 
   resource "sqlalchemy" do
-    url "https://files.pythonhosted.org/packages/74/9a/8d798711d1e56fa5f51152c228c2e0a8f03c95f3d59c969dd720ed492b83/sqlalchemy-2.0.58.tar.gz"
-    sha256 "2acdcec9836b7c1514a9ad426e7731669a1186d96481a2e82c50bf2aebb49061"
+    url "https://files.pythonhosted.org/packages/d0/2e/03aca3be055ef5c6db0eb744afb3f232bab5fda3f831b19d8158d550b047/sqlalchemy-2.0.59.tar.gz"
+    sha256 "9dd42e979a9ca2a71cf827b9bda61a8322ab4e3be28ec68a6166a9c839064784"
   end
 
   resource "sse-starlette" do
