@@ -34,7 +34,12 @@ python="$(brew --prefix)/opt/contitext/libexec/bin/python"
 "$cli" --env-file "$root/private.env" migrate
 "$cli" --env-file "$root/private.env" admin seed --if-empty
 "$cli" --env-file "$root/private.env" mcp-smoke
-"$cli" client-config --config-file "$root/private.env" --executable "$cli" > "$root/client.json"
+client_config_help="$("$cli" client-config --help)"
+if [[ "$client_config_help" == *"--json"* ]]; then
+  "$cli" client-config --json --config-file "$root/private.env" --executable "$cli" > "$root/client.json"
+else
+  "$cli" client-config --config-file "$root/private.env" --executable "$cli" > "$root/client.json"
+fi
 "$cli" --env-file "$root/private.env" upgrade-check --snapshot "$root/before.json"
 cp "$root/private.env" "$root/private.env.original"
 cp "$root/client.json" "$root/client.json.original"

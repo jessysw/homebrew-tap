@@ -3,8 +3,8 @@ class Contitext < Formula
 
   desc "Project continuity for AI agents"
   homepage "https://github.com/contitext/contitext"
-  url "https://files.pythonhosted.org/packages/d7/93/665643ae22a63e463408d1386757e90e9fbb172e6b46f07d94ec704b97d6/contitext-0.11.0.tar.gz"
-  sha256 "3ddae3180799cea67ea63afef10dd4769962af9560ab47a62b0dbaa9c93d5d5a"
+  url "https://files.pythonhosted.org/packages/8d/31/e468cf84e0866b32fcb0c19437d35cd083f40a32a38c7c250f86c002a847/contitext-0.12.0.tar.gz"
+  sha256 "7d4908215802cdb4436abe0c393f59aa32763e6b69a29ce06b90b6704a1f3387"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
