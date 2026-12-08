@@ -3,8 +3,8 @@ class Contitext < Formula
 
   desc "Project continuity for AI agents"
   homepage "https://github.com/contitext/contitext"
-  url "https://files.pythonhosted.org/packages/8d/31/e468cf84e0866b32fcb0c19437d35cd083f40a32a38c7c250f86c002a847/contitext-0.12.0.tar.gz"
-  sha256 "7d4908215802cdb4436abe0c393f59aa32763e6b69a29ce06b90b6704a1f3387"
+  url "https://files.pythonhosted.org/packages/45/24/339ffcbb8cc9b6d8c399060df5abf72073f9bd0eb0280cadd2d6566e5496/contitext-0.13.0.tar.gz"
+  sha256 "e6cdc7cde6b9e3c8a584346f95b63606131b7cece121db6c9d34a1f3a8dc5b89"
   license "Apache-2.0"
 
   depends_on "pkgconf" => :build
@@ -130,13 +130,13 @@ class Contitext < Formula
   end
 
   resource "psycopg" do
-    url "https://files.pythonhosted.org/packages/b4/74/ff710399dfa9fe9b546c2f5a05ea2f9b9d1dc2145c0b59e53a3fa2013679/psycopg-3.3.9.tar.gz"
-    sha256 "87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c"
+    url "https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz"
+    sha256 "29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972"
   end
 
   resource "psycopg-c" do
-    url "https://files.pythonhosted.org/packages/bc/2b/09dece13af82681cad81a70d21da76ecf37bc280a15693a3fe966751649f/psycopg_c-3.3.9.tar.gz"
-    sha256 "591fcbcb40e089235a7f096b9e887e71ccae78fd337aba198d918e33707c5e01"
+    url "https://files.pythonhosted.org/packages/fe/00/4f16c92d5f4779a39a8dbae36f07f152f5429f74a931e42ea5791d7ec6fc/psycopg_c-3.3.10.tar.gz"
+    sha256 "6591572660e5e7d34bfc8eacad1886414feed3d11ba6e5fb9a6278e1ffc4ee3c"
   end
 
   resource "pycparser" do
@@ -210,8 +210,8 @@ class Contitext < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   def install
@@ -223,8 +223,9 @@ class Contitext < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/contitext --version")
-    system bin/"contitext", "init", "--project", "demo", "--output", testpath/"private.env"
-    assert_path_exists testpath/"private.env"
+    # The formula installs the client; a fresh home has no connections yet.
+    ENV["HOME"] = testpath
+    assert_match "No connections yet", shell_output("#{bin}/contitext connection list")
     assert_match "project", shell_output("#{bin}/contitext --help")
   end
 end

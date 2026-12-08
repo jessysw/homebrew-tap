@@ -56,10 +56,14 @@ fi
 cmp "$root/private.env" "$root/private.env.original"
 cmp "$root/client.json" "$root/client.json.original"
 "$cli" --env-file "$root/private.env" migrate
-"$cli" --env-file "$root/private.env" doctor
-"$cli" --env-file "$root/private.env" upgrade-check --compare "$root/before.json"
-"$cli" --env-file "$root/private.env" mcp-smoke
-"$python" "$(brew --prefix contitext)/share/contitext/scripts/check_hook_installation.py" --connection "$root/client.json" --project personal/demo --directory "$root/hooks"
+grep -vE '^(CONTITEXT_AUTH_TOKENS|CONTITEXT_AUTH_MODE)=' "$root/private.env" > "$root/private-0.13.env"
+chmod 600 "$root/private-0.13.env"
+"$cli" --env-file "$root/private-0.13.env" upgrade-check --compare "$root/before.json"
+"$cli" --env-file "$root/private.env" credential import-config
+sed "s#$root/private.env#$root/private-0.13.env#" "$root/client.json" > "$root/client-0.13.json"
+"$cli" --env-file "$root/private-0.13.env" doctor
+"$cli" --env-file "$root/private-0.13.env" mcp-smoke
+"$python" "$(brew --prefix contitext)/share/contitext/scripts/check_hook_installation.py" --connection "$root/client-0.13.json" --project personal/demo --directory "$root/hooks"
 "$(brew --prefix python@3.14)/bin/python3.14" -m pip --python "$python" check
 brew test jessysw/tap/contitext
 count_before=$("$pg/psql" -h 127.0.0.1 -p 55484 -U acceptance -d contitext_test -Atc 'SELECT count(*) FROM context_events')
